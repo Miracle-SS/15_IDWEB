@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laboratorio15 - Manipulación del DOM</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; padding: 24px; }
+    .resaltado { background: #fffa8d; padding: 2px 6px; border-radius: 4px; }
+    .oculto { display: none; }
+    section { border: 1px solid #ddd; padding: 12px; margin: 8px 0; }
+    main { border: 1px dashed #bbb; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Laboratorio 15 </h1>
+
+  <h2>Cabecera principal</h2>
+  <h2>Segunda cabecera</h2>
+
+  <p>Primer párrafo original</p>
+  <p>Segundo párrafo original</p>
+  <p>Último párrafo original</p>
+
+  <img src="Magnolia_grandiflora1Stuart_Yeates.jpg" alt="Flor" id="primeraImagen" />
+
+
+  <ul id="listaEjemplo">
+    <li class="oculto">Elemento A</li>
+    <li>Elemento B</li>
+    <li>Elemento C</li>
+  </ul>
+
+  <ul>
+    <li>Lista sin id - 1</li>
+    <li>Lista sin id - 2</li>
+    <li>Lista sin id - 3</li>
+  </ul>
+
+  <div>Div 1</div>
+  <div>Div 2</div>
+  <div>Div 3</div>
+
+  <section>
+    <h2>Sección A</h2>
+    <p>Contenido A1</p>
+    <p>Contenido A2</p>
+  </section>
+
+  <section>
+    <h2>Sección B</h2>
+    <p>Contenido B1</p>
+    <p>Contenido B2</p>
+  </section>
+
+  <article>
+    <h3>Artículo original</h3>
+    <p>Texto del artículo</p>
+  </article>
+
+  <main>
+    <article>
+      <h3>Primer articulo dentro de main</h3>
+      <p>Texto A</p>
+    </article>
+  </main>
+
+  <div id="contenido">
+    <p>Contenido que se vaciará</p>
+    <p>Más contenido</p>
+  </div>
+
+  <div id="contenedor"></div>
+
+  <section id="seccionParaGenerar">
+    <!-- Para el e22 -->
+    <h2>H2 original a eliminar luego</h2>
+    <p>Texto previo</p>
+  </section>
+
+  <script>
+    // 3) Seleccionar el primer <h2> y mostrar su texto en consola
+    const primerH2 = document.querySelector('h2');
+    console.log('Ej 3 - primer <h2>:', primerH2 ? primerH2.textContent : 'No existe');
+
+    // 4) Cambiar el contenido de todos los párrafos <p>
+    const todosP = document.querySelectorAll('p');
+    todosP.forEach(p => p.textContent = 'Texto actualizado dinámicamente');
+
+    // 5) Seleccionar la primera imagen y cambiar src y alt
+    const primeraImg = document.querySelector('img');
+    if (primeraImg) {
+      primeraImg.src = "Magnolia_grandiflora1Stuart_Yeates.jpg";
+      primeraImg.alt = "Flor actualizada";}
+
+    // 6) Agregar clase "resaltado" a todos los <li> y eliminar "oculto" si la tienen
+    document.querySelectorAll('li').forEach(li => {
+      li.classList.add('resaltado');
+      li.classList.remove('oculto');
+    });
+
+    // 7) Seleccionar un <ul> por su id y mostrar texto de cada <li> usando for...of
+    const ulConId = document.getElementById('listaEjemplo');
+    if (ulConId) {
+      for (const li of ulConId.children) {
+        console.log('Ej 7 - li:', li.textContent);
+      }
+    }
+
+    // 8) Para cada <div>, cambiar color de fondo usando un array de colores
+    const colores = ['#f8d7da', '#d1ecf1', '#d4edda', '#fff3cd', '#e2e3e5'];
+    document.querySelectorAll('div').forEach((div, i) => {
+      div.style.backgroundColor = colores[i % colores.length];
+      div.style.padding = '6px';
+      div.style.margin = '4px 0';
+    });
+
+    // 9) Crear un nuevo <p> y agregar al final del body
+    const pNuevo = document.createElement('p');
+    pNuevo.textContent = 'Elemento insertado con JS';
+    document.body.appendChild(pNuevo);
+
+    // 10) Crear un nuevo <h3> y colocarlo antes del primer <p> existente
+    const nuevoH3 = document.createElement('h3');
+    nuevoH3.textContent = 'Encabezado H3 insertado antes del primer párrafo';
+    const primerP = document.querySelector('p');
+    if (primerP) primerP.parentNode.insertBefore(nuevoH3, primerP);
+
+    // 11) Crear un <ul> con 5 <li> y insertarlo dentro de un <section> existente
+    const ulNuevo = document.createElement('ul');
+    for (let i=1; i<=5; i++) {
+      const li = document.createElement('li');
+      li.textContent = `Elemento ${i}`;
+      ulNuevo.appendChild(li);
+    }
+    // Insertamos en la primera sección disponible
+    const primeraSection = document.querySelector('section');
+    if (primeraSection) primeraSection.appendChild(ulNuevo);
+
+    // 12) Seleccionar un párrafo y reemplazarlo por un <div>
+    const parAReemplazar = document.querySelector('p');
+    if (parAReemplazar) {
+      const divReemplazo = document.createElement('div');
+      divReemplazo.textContent = 'Párrafo reemplazado';
+      parAReemplazar.parentNode.replaceChild(divReemplazo, parAReemplazar);
+    }
+
+    // 13) Seleccionar el último <p> y eliminarlo del DOM
+    const parrafos = document.querySelectorAll('p');
+    if (parrafos.length > 0) {
+      const ultimoP = parrafos[parrafos.length - 1];
+      ultimoP.parentNode.removeChild(ultimoP);
+    }
+
+    // 14) Vaciar el contenido de un contenedor con id "contenido" sin borrar el contenedor
+    const cont = document.getElementById('contenido');
+    if (cont) cont.innerHTML = '';
+
+    // 15) Clonar el primer <article> y agregarlo al final del <main>
+    const primerArticle = document.querySelector('article');
+    const main = document.querySelector('main');
+    if (primerArticle && main) {
+      const clon = primerArticle.cloneNode(true);
+      main.appendChild(clon);
+    }
+
+    // 16) Seleccionar el primer <ul> y mover su último <li> al principio
+    const primerUl = document.querySelector('ul');
+    if (primerUl && primerUl.children.length > 0) {
+      const ultimoLi = primerUl.lastElementChild;
+      primerUl.insertBefore(ultimoLi, primerUl.firstElementChild);
+    }
+
+    // 17) Tomar todos los <p> dentro de un contenedor y reordenarlos alfabéticamente según su texto
+    // Para el ejemplo usamos el primer <section> que tenga párrafos
+    const seccionParaOrden = document.querySelector('section');
+    if (seccionParaOrden) {
+      const ps = Array.from(seccionParaOrden.querySelectorAll('p'));
+      ps.sort((a,b) => a.textContent.localeCompare(b.textContent, 'es'));
+      ps.forEach(p => seccionParaOrden.appendChild(p)); // appendChild los mueve
+    }
+
+    // 18) A cada <section>, agregar atributo data-index con número de posición
+    document.querySelectorAll('section').forEach((sec, idx) => {
+      sec.setAttribute('data-index', String(idx));
+    });
+
+    // 19) Contar cuántos <div> hay y mostrar el resultado en un nuevo <p>
+    const divCount = document.querySelectorAll('div').length;
+    const pContador = document.createElement('p');
+    pContador.textContent = `Ej 19 - Número de <div> en el documento: ${divCount}`;
+    document.body.appendChild(pContador);
+
+    // 20) Crear dinámicamente un <ul> con varios <li>, y dentro de cada <li> un <span> con texto "Nivel interno"
+    const ulNivel = document.createElement('ul');
+    for (let i=0; i<4; i++) {
+      const li = document.createElement('li');
+      li.textContent = `Ítem ${i+1} `;
+      const span = document.createElement('span');
+      span.textContent = ' (Nivel interno)';
+      li.appendChild(span);
+      ulNivel.appendChild(li);
+    }
+    document.body.appendChild(ulNivel);
+
+    // 21) Crear 3 párrafos dentro de div#contenedor y luego eliminar el segundo
+    const contenedor = document.getElementById('contenedor');
+    if (contenedor) {
+      for (let i=1; i<=3; i++) {
+        const p = document.createElement('p');
+        p.textContent = `Parrafo ${i}`;
+        contenedor.appendChild(p);
+      }
+      const pAEliminar = contenedor.querySelectorAll('p')[1]; // segundo
+      if (pAEliminar) contenedor.removeChild(pAEliminar);
+    }
+
+    // 22) Dentro de una <section>, crear <h2> "Título nuevo", un <p> "Descripción generada", una <ul> con 3 ítems y eliminar el h2 original
+    const sec22 = document.querySelector('#seccionParaGenerar') || document.querySelector('section');
+    if (sec22) {
+      const h2nuevo = document.createElement('h2');
+      h2nuevo.textContent = 'Título nuevo';
+      const pdesc = document.createElement('p');
+      pdesc.textContent = 'Descripción generada';
+      const ul3 = document.createElement('ul');
+      for (let i=1;i<=3;i++) {
+        const li = document.createElement('li'); li.textContent = `Ítem ${i}`; ul3.appendChild(li);
+      }
+      sec22.appendChild(h2nuevo);
+      sec22.appendChild(pdesc);
+      sec22.appendChild(ul3);
+
+      const h2original = Array.from(sec22.querySelectorAll('h2')).find(h => h !== h2nuevo);
+      if (h2original) h2original.remove();
+    }
+  </script>
+</body>
+</html>
